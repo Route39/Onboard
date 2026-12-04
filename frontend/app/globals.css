@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #C62828;
+  --color-ink: #202329;
+  --font-display: var(--font-outfit);
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background: #F8FAFC;
+  color: #17181C;
+  font-family: var(--font-manrope), -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.006em;
+}
+::selection { background: rgba(198, 40, 40, 0.14); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* Page transition: opacity only (no transform) so fixed children are never trapped */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.page-in { animation: pageIn 0.3s ease both; }
+
+/* Drawer */
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.drawer-overlay { animation: overlayIn 0.2s ease both; }
+.drawer-panel { animation: slideIn 0.28s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+/* Modal */
+@keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: none; } }
+.modal-panel { animation: modalIn 0.22s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+/* App background glow */
+body {
+  background:
+    radial-gradient(1200px 400px at 60% -120px, rgba(198, 40, 40, 0.07), transparent 70%),
+    #F8FAFC;
+  background-attachment: fixed;
+}
