@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Shell from "@/components/layout/Shell";
 
 // Admin pages are login-protected and load data in the browser,
@@ -5,5 +6,9 @@ import Shell from "@/components/layout/Shell";
 export const instant = false;
 
 export default function AppLayout({ children }) {
-  return <Shell>{children}</Shell>;
+  return (
+    <Suspense fallback={null}>
+      <Shell>{children}</Shell>
+    </Suspense>
+  );
 }
