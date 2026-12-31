@@ -24,6 +24,7 @@ async def create(data: StaffCreate) -> dict:
         "email": email,
         "name": data.name.strip(),
         "phone": data.phone,
+        "designation": (data.designation or "").strip() or None,
         "role": data.role,
         "city": data.city.value if data.city else None,
         "active": True,

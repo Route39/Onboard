@@ -9,7 +9,7 @@ export async function api(path, { json, headers = {}, ...opts } = {}) {
   const res = await fetch(API + path, { ...opts, headers });
   if (res.status === 401 && !path.startsWith("/api/auth")) {
     clearToken();
-    window.location.href = "/login";
+    window.location.href = window.location.pathname.startsWith("/app") ? "/app/login" : "/login";
     throw new Error("Session expired");
   }
   const isJson = res.headers.get("content-type")?.includes("json");

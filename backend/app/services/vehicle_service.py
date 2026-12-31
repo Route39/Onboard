@@ -4,10 +4,38 @@ from pymongo.errors import DuplicateKeyError
 from app.repositories import vehicle_repo
 from app.utils.formatters import normalize_reg_no
 
+DETAIL_FIELDS = (
+    "model",
+    "motor_no",
+    "battery_no",
+    "owner_name",
+    "rc_expiry",
+    "insurance_expiry",
+    "permit_expiry",
+    "fitness_expiry",
+    "rc_file_id",
+    "insurance_file_id",
+    "permit_file_id",
+    "fitness_file_id",
+    "photo_front_file_id",
+    "photo_back_file_id",
+    "photo_side_file_id",
+    "onboarded_by",
+    "onboarded_at",
+)
+
 
 def serialize(v: dict) -> dict:
     return {"reg_no": v["_id"], "vehicle_code": v.get("vehicle_code"), "vin": v.get("vin"),
-            "city": v["city"], "assigned_driver": v.get("assigned_driver")}
+            "city": v["city"], "assigned_driver": v.get("assigned_driver"),
+            **{f: v.get(f) for f in DETAIL_FIELDS}}
+
+
+async def get(reg_no: str) -> dict:
+    v = await vehicle_repo.get(normalize_reg_no(reg_no))
+    if v is None:
+        raise HTTPException(404, "Vehicle not found")
+    return serialize(v)
 
 
 async def create(vehicle_code: str, reg_no: str, vin: str, city: str) -> dict:

@@ -14,3 +14,8 @@ async def create_vehicle(body: VehicleIn):
 @router.get("", response_model=list[VehicleOut])
 async def list_vehicles(city: City | None = None, available: bool = False):
     return await vehicle_service.list_all(city.value if city else None, available)
+
+
+@router.get("/{reg_no}", response_model=VehicleOut)
+async def get_vehicle(reg_no: str):
+    return await vehicle_service.get(reg_no)

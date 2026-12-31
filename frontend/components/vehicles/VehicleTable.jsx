@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Car, ArrowUpRight } from "lucide-react";
 import { CITY, CITY_COLORS } from "@/constants/cities";
 import Badge from "@/components/ui/Badge";
@@ -24,7 +25,7 @@ export default function VehicleTable({ rows }) {
                   <Car className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="font-mono text-[15px] font-bold tracking-wide text-slate-900">{v.reg_no}</div>
+                  <Link href={`/vehicles/${encodeURIComponent(v.reg_no)}`} className="font-mono text-[15px] font-bold tracking-wide text-slate-900 hover:text-primary">{v.reg_no}</Link>
                   <div className={cn("mt-0.5 font-mono text-[12px]", v.vehicle_code ? "text-slate-500" : "italic text-slate-300")}>{v.vehicle_code || "No vehicle ID"}</div>
                 </div>
               </div>

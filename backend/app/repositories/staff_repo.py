@@ -8,6 +8,7 @@ def to_out(d: dict) -> dict:
         "name": d.get("name") or d["email"].split("@")[0],
         "email": d["email"],
         "phone": d.get("phone"),
+        "designation": d.get("designation"),
         "role": d.get("role", "admin"),
         "city": d.get("city"),
         "active": d.get("active", True),
