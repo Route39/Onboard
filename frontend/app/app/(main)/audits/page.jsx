@@ -1,5 +1,5 @@
-import MyAudits from "@/components/vehicle-app/MyAudits";
+import MyReports from "@/components/vehicle-app/MyReports";
 
-export default function MyAuditsPage() {
-  return <MyAudits />;
+export default function MyReportsPage() {
+  return <MyReports />;
 }

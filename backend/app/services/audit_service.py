@@ -4,7 +4,7 @@ from bson import ObjectId
 from fastapi import HTTPException, UploadFile
 from pymongo.errors import DuplicateKeyError
 from app.core.config import settings
-from app.models.audit import AuditIn, PHOTO_LIMITS
+from app.models.audit import AUDIT_TYPES, AuditIn, PHOTO_LIMITS, REQUIRED_PHOTOS
 from app.repositories import audit_repo, counter_repo, file_repo, vehicle_repo
 from app.utils.formatters import normalize_reg_no
 
@@ -32,8 +32,8 @@ async def create(body: AuditIn, email: str) -> dict:
         if key not in PHOTO_LIMITS or len(ids) > PHOTO_LIMITS[key]:
             raise HTTPException(400, "Too many photos, or an unknown photo field")
     ids = [i for v in photos.values() for i in v]
-    if not ids:
-        raise HTTPException(400, "Add at least one photo")
+    if REQUIRED_PHOTOS - photos.keys():
+        raise HTTPException(400, "Add the captain selfie and the front, left, right and back photos")
     if len(set(ids)) != len(ids) or not all(ObjectId.is_valid(i) for i in ids):
         raise HTTPException(400, "Photo upload problem. Please add the photos again")
 
@@ -50,7 +50,7 @@ async def create(body: AuditIn, email: str) -> dict:
     captain = await audit_repo.find_captain(captain_no) or {}
     doc = {"audit_id": f"AUD{await counter_repo.next_seq('audit'):04d}", "captain_no": captain_no,
            "captain_name": captain.get("name"), "vehicle_no": vehicle_no, "city": vehicle.get("city"),
-           "shift": body.shift, "remarks": body.remarks.strip(), "photos": photos, "photo_ids": ids,
+           "audit_type": body.audit_type, "kilometer": body.kilometer, "photos": photos, "photo_ids": ids,
            "submitted_by": email, "created_at": datetime.now(timezone.utc)}
     try:
         await audit_repo.insert(doc)
@@ -59,13 +59,13 @@ async def create(body: AuditIn, email: str) -> dict:
     return to_out(doc)
 
 
-async def search(date_from: datetime | None, date_to: datetime | None, shift: str | None, city: str | None,
+async def search(date_from: datetime | None, date_to: datetime | None, audit_type: str | None, city: str | None,
                  q: str | None, email: str | None, skip: int, limit: int) -> dict:
     query: dict = {}
     if email:
         query["submitted_by"] = email
-    if shift:
-        query["shift"] = shift
+    if audit_type:
+        query["audit_type"] = {"$nin": [*AUDIT_TYPES, None]} if audit_type == "Other" else audit_type
     if city:
         query["city"] = city
     if date_from:

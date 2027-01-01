@@ -5,9 +5,8 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Camera, X } from "lucide-react";
 import { useLazyPhoto } from "@/hooks/useLazyPhoto";
 import { getAudit } from "@/services/audits";
-import { AUDIT_PHOTOS } from "@/constants/audit";
 import { CITY } from "@/constants/cities";
-import { formatWhen, photoCount } from "@/lib/audit";
+import { formatKm, formatWhen, missingPhotos, photoCount, photosFor } from "@/lib/audit";
 
 function Photo({ id, label, onOpen }) {
   const { box, url, failed } = useLazyPhoto(id);
@@ -39,11 +38,11 @@ export default function AuditDetail() {
   }
 
   const { audit: a, error } = state;
-  const taken = a ? AUDIT_PHOTOS.filter((f) => a.photos[f.key]) : [];
-  const missing = a ? AUDIT_PHOTOS.filter((f) => a.photos[f.key] === undefined) : [];
+  const taken = a ? photosFor(a).filter((f) => a.photos[f.key]) : [];
+  const missing = a ? missingPhotos(a) : [];
   const rows = a ? [
     ["Captain number", a.captain_no], ["Captain name", a.captain_name || "Not in Drivers list"],
-    ["Shift", a.shift], ["City", CITY[a.city] || "-"],
+    ...(a.audit_type ? [["Audit type", a.audit_type], ["Kilometer", formatKm(a.kilometer)]] : [["Shift", a.shift]]), ["City", CITY[a.city] || "-"],
     ["Date", formatWhen(a.created_at)], ["Audit ID", a.audit_id],
   ] : [];
 
@@ -62,10 +61,10 @@ export default function AuditDetail() {
                 <dd className="mt-0.5 break-words text-[15px] font-bold text-slate-900">{v}</dd>
               </div>
             ))}
-            <div className="col-span-2">
+            {a.remarks && <div className="col-span-2">
               <dt className="text-[13px] text-slate-700">Additional remarks</dt>
-              <dd className="mt-0.5 whitespace-pre-wrap break-words text-[15px] font-bold text-slate-900">{a.remarks || "-"}</dd>
-            </div>
+              <dd className="mt-0.5 whitespace-pre-wrap break-words text-[15px] font-bold text-slate-900">{a.remarks}</dd>
+            </div>}
           </dl>
           {missing.length > 0 && <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[14px] text-amber-900"><b>No photo:</b> {missing.map((f) => f.label).join(", ")}</p>}
 

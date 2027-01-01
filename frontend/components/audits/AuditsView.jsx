@@ -6,16 +6,16 @@ import { useRouter } from "next/navigation";
 import { listAudits } from "@/services/audits";
 import { openFile } from "@/services/files";
 import { useLazyPhoto } from "@/hooks/useLazyPhoto";
-import { AUDIT_PHOTOS, SHIFTS } from "@/constants/audit";
+import { AUDIT_TYPES } from "@/constants/audit";
 import { CITY, CITY_OPTIONS } from "@/constants/cities";
-import { formatWhen, photoCount } from "@/lib/audit";
+import { formatKm, formatWhen, photoCount, photosFor, typeOf } from "@/lib/audit";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Skeleton from "@/components/ui/Skeleton";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 
-const NONE = { date_from: "", date_to: "", shift: "", city: "", q: "" };
+const NONE = { date_from: "", date_to: "", audit_type: "", city: "", q: "" };
 const field = "h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[14px] text-slate-900 outline-none focus:border-slate-400 focus:ring-4 focus:ring-primary/10";
 
 function Filter({ label, children }) {
@@ -50,6 +50,23 @@ export default function AuditsView() {
     return () => { live = false; clearTimeout(t); };
   }, [filters]);
 
+  // Shows new reports without a page refresh: every 15 seconds, and when this tab is opened again
+  useEffect(() => {
+    let live = true;
+    const refresh = () => {
+      if (document.visibilityState === "hidden") return;
+      listAudits(filters)
+        .then((r) => {
+          const latest = new Set(r.items.map((a) => a.audit_id));
+          if (live) setData((d) => ({ total: r.total, loading: false, error: "", items: [...r.items, ...d.items.filter((a) => latest.has(a.audit_id) === false)] }));
+        })
+        .catch(() => {});
+    };
+    const t = setInterval(refresh, 15000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => { live = false; clearInterval(t); document.removeEventListener("visibilitychange", refresh); };
+  }, [filters]);
+
   async function loadMore() {
     setMore(true);
     try {
@@ -64,13 +81,13 @@ export default function AuditsView() {
 
   return (
     <div>
-      <PageHeader title="Vehicle Audit" subtitle="Vehicle audits submitted from the Audit app." />
+      <PageHeader title="Daily Reports" subtitle="Check-in and check-out reports sent by drivers." />
       <Card className="mt-6 p-5">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Filter label="From date and time"><input type="datetime-local" value={filters.date_from} max={filters.date_to || undefined} onChange={set("date_from")} className={field} /></Filter>
           <Filter label="To date and time"><input type="datetime-local" value={filters.date_to} min={filters.date_from || undefined} onChange={set("date_to")} className={field} /></Filter>
-          <Filter label="Shift">
-            <select value={filters.shift} onChange={set("shift")} className={field}><option value="">All shifts</option>{SHIFTS.map((s) => <option key={s}>{s}</option>)}</select>
+          <Filter label="Audit type">
+            <select value={filters.audit_type} onChange={set("audit_type")} className={field}><option value="">All types</option>{AUDIT_TYPES.map((s) => <option key={s}>{s}</option>)}</select>
           </Filter>
           <Filter label="City">
             <select value={filters.city} onChange={set("city")} className={field}><option value="">All cities</option>{CITY_OPTIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select>
@@ -92,7 +109,7 @@ export default function AuditsView() {
               <table className="w-full min-w-[760px] text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-slate-100 bg-slate-50/70 text-[12px] font-bold text-slate-600">
-                    <th className="px-4 xl:px-6 py-3.5">Vehicle</th><th className="px-4 xl:px-6 py-3.5">Date</th><th className="px-4 xl:px-6 py-3.5">Shift</th><th className="px-4 xl:px-6 py-3.5">Captain</th><th className="px-4 xl:px-6 py-3.5">City</th><th className="px-4 xl:px-6 py-3.5">Photos</th><th className="px-4 xl:px-6 py-3.5">Submitted by</th>
+                    <th className="px-4 xl:px-6 py-3.5">Vehicle</th><th className="px-4 xl:px-6 py-3.5">Date</th><th className="px-4 xl:px-6 py-3.5">Audit type</th><th className="px-4 xl:px-6 py-3.5">Kilometer</th><th className="px-4 xl:px-6 py-3.5">Captain</th><th className="px-4 xl:px-6 py-3.5">City</th><th className="px-4 xl:px-6 py-3.5">Photos</th><th className="px-4 xl:px-6 py-3.5">Submitted by</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -101,16 +118,17 @@ export default function AuditsView() {
                     <tr onClick={(e) => { if (!e.target.closest("a")) router.push(`/vehicles/audits/${a.audit_id}`); }} className="cursor-pointer hover:bg-red-50/30">
                       <td className="px-4 xl:px-6 py-4"><Link href={`/vehicles/audits/${a.audit_id}`} className="font-mono text-[15px] font-bold text-slate-900 hover:text-primary">{a.vehicle_no}</Link><div className="font-mono text-[12px] text-slate-500">{a.audit_id}</div></td>
                       <td className="whitespace-nowrap px-4 xl:px-6 py-4">{formatWhen(a.created_at)}</td>
-                      <td className="px-4 xl:px-6 py-4">{a.shift}</td>
+                      <td className="px-4 xl:px-6 py-4">{typeOf(a)}</td>
+                      <td className="whitespace-nowrap px-4 xl:px-6 py-4">{formatKm(a.kilometer)}</td>
                       <td className="px-4 xl:px-6 py-4">{a.captain_name && <div>{a.captain_name}</div>}<div className="font-mono text-[13px]">{a.captain_no}</div></td>
                       <td className="px-4 xl:px-6 py-4">{CITY[a.city] || "-"}</td>
                       <td className="px-4 xl:px-6 py-4">{photoCount(a)}</td>
                       <td className="px-4 xl:px-6 py-4">{a.submitted_by}</td>
                     </tr>
                     <tr>
-                      <td colSpan={7} className="px-4 xl:px-6 py-4">
+                      <td colSpan={8} className="px-4 xl:px-6 py-4">
                         <div className="sticky left-4 flex max-w-[calc(100vw-80px)] flex-wrap gap-3 md:max-w-[calc(100vw-165px)] lg:max-w-[calc(100vw-180px)] min-[1200px]:static min-[1200px]:max-w-none">
-                          {AUDIT_PHOTOS.flatMap((f) => (a.photos[f.key] || []).map((id, i, all) => <Thumb key={id} id={id} label={all.length > 1 ? `${f.label} ${i + 1}` : f.label} />))}
+                          {photosFor(a).flatMap((f) => (a.photos[f.key] || []).map((id, i, all) => <Thumb key={id} id={id} label={all.length > 1 ? `${f.label} ${i + 1}` : f.label} />))}
                         </div>
                       </td>
                     </tr>
