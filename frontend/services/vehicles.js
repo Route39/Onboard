@@ -7,4 +7,6 @@ export const listVehicles = ({ city, available } = {}) => {
   return api(`/api/vehicles${p.size ? `?${p}` : ""}`);
 };
 
+export const getVehicle = (regNo) => api(`/api/vehicles/${encodeURIComponent(regNo)}`);
+
 export const createVehicle = (vehicle) => api("/api/vehicles", { method: "POST", json: vehicle });

@@ -23,12 +23,12 @@ export default function DashboardView() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="min-w-0 grow basis-60">
           <p className="text-[13px] font-semibold uppercase tracking-widest text-slate-400">{today}</p>
-          <h1 className="mt-1 font-display text-[30px] font-bold tracking-[-0.03em] text-slate-900">{greeting()} 👋</h1>
+          <h1 className="mt-1 font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] text-slate-900">{greeting()} 👋</h1>
           <p className="mt-1 text-[15px] text-slate-500">Here&apos;s how driver onboarding is going across Route39.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button variant="secondary" href="/vehicles"><Plus className="h-4 w-4" />Add vehicle</Button>
           <Button href="/onboard"><UserPlus className="h-4 w-4" />Onboard driver</Button>
         </div>
@@ -48,10 +48,10 @@ export default function DashboardView() {
       </div>
 
       {loading ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-2"><Skeleton className="h-72" /><Skeleton className="h-72" /></div>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2"><Skeleton className="h-72" /><Skeleton className="h-72" /></div>
       ) : (
         <>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CityBreakdown cities={s.cities} />
             <DriverList title="Needs attention" subtitle={`${s.awaiting.length} driver${s.awaiting.length === 1 ? "" : "s"} awaiting a vehicle`}
               drivers={s.awaiting.slice(0, 6)} empty="🎉 Every driver here has a vehicle" />

@@ -40,11 +40,11 @@ function Progress({ form }) {
   const pct = Math.round((filled / REQUIRED.length) * 100);
   const done = sectionDone(form);
   return (
-    <div className="sticky top-[72px] lg:top-4 z-20 rounded-2xl border border-slate-100 bg-white/85 p-5 shadow-sm backdrop-blur-xl">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
+    <div className="sticky top-[72px] md:top-4 z-20 rounded-2xl border border-slate-100 bg-white/85 p-3.5 sm:p-5 shadow-sm backdrop-blur-xl">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto sm:flex-wrap">
           {STEPS.map((s, i) => (
-            <span key={s.key} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold ring-1 ring-inset transition",
+            <span key={s.key} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold ring-1 ring-inset transition",
               done[s.key] ? "bg-emerald-50 text-emerald-700 ring-emerald-100" : "bg-slate-50 text-slate-500 ring-slate-100")}>
               {done[s.key] ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <span className="text-[11px]">{i + 1}</span>}
               {s.label}
@@ -66,7 +66,7 @@ function Success({ employee, onReset }) {
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 shadow-lg shadow-emerald-500/30">
         <CheckCircle2 className="h-7 w-7 text-white" />
       </span>
-      <h1 className="mt-6 font-display text-[36px] font-bold leading-tight tracking-[-0.03em] text-slate-900">Employee onboarded</h1>
+      <h1 className="mt-6 font-display text-[28px] sm:text-[36px] font-bold leading-tight tracking-[-0.03em] text-slate-900">Employee onboarded</h1>
       <p className="mt-2 max-w-md text-[16px] text-slate-500">
         {employee.name} ({employee.designation}, {employee.department}) is now registered in {CITY[employee.city]}.
       </p>
@@ -117,7 +117,7 @@ export default function EmployeeOnboardForm() {
       <Progress form={form} />
 
       <FormSection step="1" done={done.personal} title="Personal details" subtitle="Basic information about the employee.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="name">Full name</Label>
             <Input id="name" value={form.name} onChange={onInput("name")} placeholder="As per Aadhaar" />
@@ -137,7 +137,7 @@ export default function EmployeeOnboardForm() {
       </FormSection>
 
       <FormSection step="2" done={done.job} title="Job details" subtitle="Role, department and joining date.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="designation">Designation</Label>
             <Input id="designation" value={form.designation} onChange={onInput("designation")} placeholder="e.g. Fleet Supervisor" />
@@ -156,7 +156,7 @@ export default function EmployeeOnboardForm() {
       </FormSection>
 
       <FormSection step="3" done={done.kyc} title="KYC details" subtitle="PAN and Aadhaar with document copies.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="pan">PAN number</Label>
             <Input id="pan" maxLength={10} value={form.pan} onChange={onInput("pan", (v) => v.toUpperCase())} placeholder="ABCDE1234F" className="font-mono uppercase tracking-wide" />
@@ -173,7 +173,7 @@ export default function EmployeeOnboardForm() {
       </FormSection>
 
       <FormSection step="4" done={done.emergency} title="Emergency contact" subtitle="Someone we can reach if the employee is unavailable.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="emergency_name">Contact name</Label>
             <Input id="emergency_name" value={form.emergency_name} onChange={onInput("emergency_name")} placeholder="Full name" />
@@ -192,7 +192,7 @@ export default function EmployeeOnboardForm() {
       </FormSection>
 
       <FormSection step="5" done={done.photo} title="Photo & bank details" subtitle="Employee photo and salary account (bank details optional now).">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2 sm:w-1/2">
             <FileUpload id="photo" label="Employee photo" file={form.photo} onChange={set("photo")} error={errors.photo} />
           </div>

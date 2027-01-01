@@ -42,7 +42,7 @@ export default function StaffForm({ initial, onClose, onSaved }) {
         <div><Label htmlFor="s-name">Name</Label><Input id="s-name" required minLength={2} value={f.name} onChange={(e) => set({ name: e.target.value })} /></div>
         <div><Label htmlFor="s-email">Email (login)</Label><Input id="s-email" type="email" required disabled={edit} value={f.email} onChange={(e) => set({ email: e.target.value })} placeholder="name@route39.in" /></div>
         <div><Label htmlFor="s-phone">Phone (optional)</Label><Input id="s-phone" value={f.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="10-digit mobile number" /></div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-5 min-[26.5rem]:grid-cols-2 min-[26.5rem]:gap-3">
           <div><Label>Role</Label><Select value={f.role} onChange={(v) => set({ role: v })} options={ROLES} placeholder="Role" /></div>
           <div><Label>City (optional)</Label><Select value={f.city} onChange={(v) => set({ city: v })} options={CITIES} placeholder="No city" /></div>
         </div>

@@ -18,12 +18,12 @@ export default function OnboardSuccess({ driver, onReset }) {
   };
 
   return (
-    <div className="fade-up mx-auto grid max-w-5xl items-center gap-10 py-6 lg:grid-cols-[1fr_auto]">
+    <div className="fade-up mx-auto grid grid-cols-1 max-w-5xl items-center gap-10 py-6 lg:grid-cols-[1fr_auto]">
       <div>
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 shadow-lg shadow-emerald-500/30">
           <CheckCircle2 className="h-7 w-7 text-white" />
         </span>
-        <h1 className="mt-6 font-display text-[36px] font-bold leading-tight tracking-[-0.03em] text-slate-900">Driver onboarded</h1>
+        <h1 className="mt-6 font-display text-[28px] sm:text-[36px] font-bold leading-tight tracking-[-0.03em] text-slate-900">Driver onboarded</h1>
         <p className="mt-2 max-w-md text-[16px] text-slate-500">
           {driver.name} is now registered in {CITY[driver.city]}. Their ID card is ready to download or print.
         </p>
@@ -48,8 +48,8 @@ export default function OnboardSuccess({ driver, onReset }) {
         </div>
       </div>
 
-      <div className="flex justify-center">
-        <div className="rotate-[-2deg] transition hover:rotate-0">
+      <div className="flex max-sm:overflow-x-auto max-[23.4rem]:justify-center">
+        <div className="mx-auto max-[23.4rem]:-mx-[27.2px] max-[23.4rem]:origin-top max-[23.4rem]:scale-[.84] max-[23.4rem]:-mb-[86px] sm:rotate-[-2deg] transition hover:rotate-0">
           <DriverIdCard ref={cardRef} driver={driver} />
         </div>
       </div>

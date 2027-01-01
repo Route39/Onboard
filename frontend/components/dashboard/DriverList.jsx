@@ -7,8 +7,8 @@ import DriverAvatar from "@/components/drivers/DriverAvatar";
 
 export default function DriverList({ title, subtitle, drivers, empty, right }) {
   return (
-    <Card className="p-6">
-      <div className="flex items-start justify-between">
+    <Card className="p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-[17px] font-bold text-slate-900">{title}</h2>
           <p className="text-[13px] text-slate-500">{subtitle}</p>

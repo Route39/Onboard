@@ -65,7 +65,7 @@ export default function DocumentsView() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
           <CityTabs value={city} onChange={setCity} counts={counts} />
           <StatusChips options={DOC_FILTERS} value={type} onChange={setType} />
         </div>

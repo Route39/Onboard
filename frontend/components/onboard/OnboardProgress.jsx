@@ -16,11 +16,11 @@ export default function OnboardProgress({ form }) {
   const done = sectionDone(form);
 
   return (
-    <div className="sticky top-[72px] lg:top-4 z-20 rounded-2xl border border-slate-100 bg-white/85 p-5 shadow-sm backdrop-blur-xl">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex gap-2">
+    <div className="sticky top-[72px] md:top-4 z-20 rounded-2xl border border-slate-100 bg-white/85 p-3.5 sm:p-5 shadow-sm backdrop-blur-xl">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto sm:flex-wrap">
           {STEPS.map((s, i) => (
-            <span key={s.key} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold ring-1 ring-inset transition",
+            <span key={s.key} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold ring-1 ring-inset transition",
               done[s.key] ? "bg-emerald-50 text-emerald-700 ring-emerald-100" : "bg-slate-50 text-slate-500 ring-slate-100")}>
               {done[s.key] ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <span className="text-[11px]">{i + 1}</span>}
               {s.label}

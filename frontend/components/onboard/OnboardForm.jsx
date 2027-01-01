@@ -59,7 +59,7 @@ export default function OnboardForm() {
       <OnboardProgress form={form} />
 
       <FormSection step="1" done={done.personal} title="Personal details" subtitle="Basic information about the driver.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="name">Full name</Label>
             <Input id="name" value={form.name} onChange={onInput("name")} placeholder="As per Aadhaar" />
@@ -80,7 +80,7 @@ export default function OnboardForm() {
       </FormSection>
 
       <FormSection step="2" done={done.kyc} title="KYC details" subtitle="PAN, Aadhaar and driving licence with document copies.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="pan">PAN number</Label>
             <Input id="pan" maxLength={10} value={form.pan} onChange={onInput("pan", (v) => v.toUpperCase())}
@@ -106,7 +106,7 @@ export default function OnboardForm() {
       </FormSection>
 
       <FormSection step="3" done={!!(form.emergency_name && form.emergency_phone)} title="Emergency contact" subtitle="Someone we can reach if the driver is unavailable.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="emergency_name">Contact name</Label>
             <Input id="emergency_name" value={form.emergency_name} onChange={onInput("emergency_name")} placeholder="Full name" />
@@ -126,7 +126,7 @@ export default function OnboardForm() {
       </FormSection>
 
       <FormSection step="4" done={done.photo} title="Photo & vehicle" subtitle="Driver photo and an optional vehicle assignment.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FileUpload id="photo" label="Driver photo" file={form.photo} onChange={set("photo")} error={errors.photo} />
           <div>
             <Label htmlFor="vehicle">Assign vehicle</Label>

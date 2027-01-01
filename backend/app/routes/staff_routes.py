@@ -30,4 +30,5 @@ async def reset_staff_password(staff_id: str, body: PasswordReset, _: str = Depe
 
 @me_router.get("")
 async def me(user: dict = Depends(current_user)):
-    return {"email": user["email"], "name": user.get("name") or user["email"].split("@")[0], "role": user.get("role", "admin")}
+    return {"email": user["email"], "name": user.get("name") or user["email"].split("@")[0], "role": user.get("role", "admin"),
+            "phone": user.get("phone"), "designation": user.get("designation"), "city": user.get("city")}
