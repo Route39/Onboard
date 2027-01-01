@@ -1,19 +1,20 @@
 from datetime import datetime
-from pydantic import BaseModel, Field
+from typing import Annotated
+from pydantic import BaseModel, Field, StringConstraints
 
 # Photo fields and how many files each one allows
 PHOTO_LIMITS = {
-    "front": 5, "back": 5, "left": 5, "right": 5, "right_mirror": 1, "left_mirror": 1,
-    "front_indicators": 5, "back_indicators": 5, "battery": 5, "charging_port": 1,
-    "previous_dents": 5, "tyres": 5, "stepney": 1,
+    "selfie": 1, "front": 1, "left": 1, "right": 1, "back": 1, "dashboard": 1,
 }
+REQUIRED_PHOTOS = {"selfie", "front", "left", "right", "back"}
+AUDIT_TYPES = ["Check-in Audit", "Check-out Audit"]  # anything else is "Other"
 
 
 class AuditIn(BaseModel):
     captain_no: str = Field(pattern=r"^[A-Za-z0-9-]{3,20}$")
     vehicle_no: str = Field(pattern=r"^[A-Za-z0-9 ]{4,15}$")
-    shift: str = Field(min_length=1, max_length=40)
-    remarks: str = Field("", max_length=1000)
+    audit_type: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+    kilometer: int = Field(ge=0, le=9_999_999)
     photos: dict[str, list[str]]
 
 
@@ -23,7 +24,9 @@ class AuditOut(BaseModel):
     captain_name: str | None = None
     vehicle_no: str
     city: str | None = None
-    shift: str
+    audit_type: str | None = None
+    kilometer: int | None = None
+    shift: str | None = None  # only on older audits
     remarks: str = ""
     photos: dict[str, list[str]]
     submitted_by: str

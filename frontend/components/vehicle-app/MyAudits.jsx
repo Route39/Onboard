@@ -3,12 +3,13 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Camera, Search, SlidersHorizontal, X } from "lucide-react";
 import { useLazyPhoto } from "@/hooks/useLazyPhoto";
 import { myAudits } from "@/services/audits";
-import { AUDIT_PHOTOS, SHIFTS } from "@/constants/audit";
+import { AUDIT_TYPES } from "@/constants/audit";
+import { photosFor } from "@/lib/audit";
 import AuditRow from "./AuditRow";
 
 const dayName = (d) => new Date(d).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" });
 
-const NONE = { q: "", date_from: "", date_to: "", shift: "" };
+const NONE = { q: "", date_from: "", date_to: "", audit_type: "" };
 const field = "h-full w-full min-w-0 bg-transparent text-[16px] text-slate-900 outline-none";
 
 const RANGES = [["Any time", null, null], ["Today", 0, 0], ["Yesterday", 1, 1], ["Last 7 days", 6, 0]];
@@ -37,7 +38,7 @@ export default function MyAudits() {
   const sheet = useRef(null);
   const set = (key) => (e) => setFilters((f) => ({ ...f, [key]: e.target.value }));
   const filtered = Object.values(filters).some(Boolean);
-  const filterCount = [filters.date_from || filters.date_to, filters.shift].filter(Boolean).length;
+  const filterCount = [filters.date_from || filters.date_to, filters.audit_type].filter(Boolean).length;
   function show(photo) {
     setOpen(photo);
     dialog.current.showModal();
@@ -89,9 +90,9 @@ export default function MyAudits() {
             <label className="flex h-12 items-center gap-3 px-3 text-[14px] text-slate-600"><span className="w-10 shrink-0">From</span><input type="datetime-local" value={filters.date_from} max={filters.date_to || undefined} onChange={set("date_from")} className={field} /></label>
             <label className="flex h-12 items-center gap-3 px-3 text-[14px] text-slate-600"><span className="w-10 shrink-0">To</span><input type="datetime-local" value={filters.date_to} min={filters.date_from || undefined} onChange={set("date_to")} className={field} /></label>
           </div>
-          <h3 className="mt-5 text-[15px] font-bold">Shift</h3>
+          <h3 className="mt-5 text-[15px] font-bold">Audit type</h3>
           <div className="mt-2 grid grid-cols-4 gap-2">
-            {["", ...SHIFTS].map((v) => <Choice key={v} on={filters.shift === v} onClick={() => setFilters((f) => ({ ...f, shift: v }))}>{v || "All"}</Choice>)}
+            {["", ...AUDIT_TYPES].map((v) => <Choice key={v} on={filters.audit_type === v} onClick={() => setFilters((f) => ({ ...f, audit_type: v }))}>{v.replace(" Audit", "") || "All"}</Choice>)}
           </div>
           <div className="mt-6 flex gap-3">
             <button type="button" disabled={filterCount === 0} onClick={() => setFilters((f) => ({ ...NONE, q: f.q }))} className="h-12 rounded-xl px-5 text-[16px] font-bold text-slate-700 disabled:text-slate-400">Clear</button>
@@ -116,7 +117,7 @@ export default function MyAudits() {
             <Fragment key={a.audit_id}>
               <AuditRow audit={a} photo />
               <li className="grid grid-cols-2 gap-x-3 gap-y-4 pb-6 pt-1">
-                {AUDIT_PHOTOS.flatMap((f) => (a.photos[f.key] || []).map((id, i, all) => <Photo key={id} id={id} label={all.length > 1 ? `${f.label} ${i + 1}` : f.label} onOpen={show} />))}
+                {photosFor(a).flatMap((f) => (a.photos[f.key] || []).map((id, i, all) => <Photo key={id} id={id} label={all.length > 1 ? `${f.label} ${i + 1}` : f.label} onOpen={show} />))}
               </li>
             </Fragment>
           ))}</ul>

@@ -1,5 +1,6 @@
-import AppProfile from "@/components/vehicle-app/AppProfile";
+import { redirect } from "next/navigation";
 
-export default function ProfilePage() {
-  return <AppProfile />;
+// The audit app has no login, so this page is not used any more
+export default function Page() {
+  redirect("/app");
 }

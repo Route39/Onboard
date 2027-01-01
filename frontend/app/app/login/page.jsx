@@ -1,5 +1,6 @@
-import AppLogin from "@/components/vehicle-app/AppLogin";
+import { redirect } from "next/navigation";
 
-export default function AppLoginPage() {
-  return <AppLogin />;
+// The audit app has no login, so this page is not used any more
+export default function Page() {
+  redirect("/app");
 }

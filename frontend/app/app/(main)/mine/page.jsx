@@ -1,5 +1,6 @@
-import MyVehicles from "@/components/vehicle-app/MyVehicles";
+import { redirect } from "next/navigation";
 
-export default function MyVehiclesPage() {
-  return <MyVehicles />;
+// The audit app has no login, so this page is not used any more
+export default function Page() {
+  redirect("/app");
 }

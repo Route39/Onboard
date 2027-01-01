@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Camera, Check, X } from "lucide-react";
+import { Camera, Check, Images, X } from "lucide-react";
 import { shrinkImage } from "@/lib/shrinkImage";
 import { cn } from "@/lib/utils";
 import FieldError from "@/components/ui/FieldError";
@@ -42,7 +42,7 @@ export default function AuditPhotos({ number, field, photos, onChange }) {
         <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-bold", done ? "bg-green-700 text-white" : "bg-sky-100 text-slate-900")}>
           {done ? <Check className="h-4 w-4" strokeWidth={3} /> : number}
         </span>
-        <h2 className="min-w-0 flex-1 text-[15px] font-semibold text-slate-900">{field.label}</h2>
+        <h2 className="min-w-0 flex-1 text-[15px] font-semibold text-slate-900">{field.label}{field.optional ? <span className="font-normal text-slate-600"> (optional)</span> : <span className="text-primary"> *</span>}</h2>
         <span className="shrink-0 text-[13px] text-slate-600">{photos.length} of {field.max}</span>
       </div>
       <div className={cn("mt-3 grid gap-3", done ? "grid-cols-3" : "grid-cols-1")}>
@@ -55,10 +55,15 @@ export default function AuditPhotos({ number, field, photos, onChange }) {
           </div>
         ))}
         {room > 0 && (
-          <label className={cn("flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-100 text-[14px] font-semibold text-slate-800 focus-within:ring-4 focus-within:ring-primary/20 hover:bg-slate-200", done ? "h-24 flex-col" : "h-12")}>
-            <Camera className="h-5 w-5" />{busy ? "Adding..." : done ? "Add" : "Take or choose photo"}
-            <input id={field.key} type="file" accept="image/jpeg,image/png" multiple={field.max > 1} disabled={busy} onChange={add} aria-label={`Add ${field.label}`} className="sr-only" />
-          </label>
+          <div className={cn("grid gap-3", done ? "grid-cols-1" : "grid-cols-2")}>
+            {[["Camera", Camera], ["Gallery", Images]].map(([name, Icon]) => (
+              <label key={name} className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-100 text-[14px] font-semibold text-slate-800 focus-within:ring-4 focus-within:ring-primary/20 hover:bg-slate-200">
+                <Icon className="h-5 w-5" />{busy ? "Adding..." : name}
+                <input type="file" accept="image/jpeg,image/png" disabled={busy} onChange={add} aria-label={`${name}: ${field.label}`} className="sr-only"
+                  multiple={name === "Gallery" && field.max > 1} capture={name === "Camera" ? (field.key === "selfie" ? "user" : "environment") : undefined} />
+              </label>
+            ))}
+          </div>
         )}
       </div>
       <FieldError>{problem}</FieldError>
