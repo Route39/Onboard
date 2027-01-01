@@ -24,8 +24,8 @@ export default function VehicleDetailView() {
       <PageHeader title={v.reg_no} subtitle={[v.model, CITY[v.city]].filter(Boolean).join(" · ")} />
       {missing.length > 0 && <p className="rounded-xl bg-amber-50 px-4 py-3 text-[14px] text-amber-800">Still needed: {missing.join(", ")}</p>}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card className="p-5 sm:p-6">
           <h2 className="font-display text-[17px] font-bold text-slate-900">Vehicle details</h2>
           <dl className="mt-4 divide-y divide-slate-100">
             {rows.map(([label, value]) => (
@@ -36,7 +36,7 @@ export default function VehicleDetailView() {
             ))}
           </dl>
         </Card>
-        <Card className="p-6">
+        <Card className="p-5 sm:p-6">
           <h2 className="font-display text-[17px] font-bold text-slate-900">Documents</h2>
           <ul className="mt-4 divide-y divide-slate-100">
             {DOCS.map((d) => (
@@ -54,9 +54,9 @@ export default function VehicleDetailView() {
       </div>
 
       {photos.length > 0 && (
-        <Card className="p-6">
+        <Card className="p-5 sm:p-6">
           <h2 className="font-display text-[17px] font-bold text-slate-900">Photos</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">{photos.map((p) => <VehiclePhoto key={p.key} id={v[p.file]} label={p.label} />)}</div>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">{photos.map((p) => <VehiclePhoto key={p.key} id={v[p.file]} label={p.label} />)}</div>
         </Card>
       )}
     </div>

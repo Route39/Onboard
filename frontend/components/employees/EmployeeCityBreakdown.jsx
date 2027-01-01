@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export default function EmployeeCityBreakdown({ cities }) {
   return (
-    <Card className="p-6">
+    <Card className="p-5 sm:p-6">
       <h2 className="font-display text-[17px] font-bold text-slate-900">Cities</h2>
       <p className="text-[13px] text-slate-500">Employees and bank details by city</p>
       <div className="mt-5 space-y-5">
@@ -12,9 +12,9 @@ export default function EmployeeCityBreakdown({ cities }) {
           const done = c.count ? Math.round(((c.count - c.pending) / c.count) * 100) : 0;
           return (
             <div key={c.code}>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 ring-inset", CITY_COLORS[c.code])}>{CITY[c.code]}</span>
-                <span className="text-[13px] text-slate-500">
+                <span className="text-right text-[13px] text-slate-500">
                   <b className="text-slate-900">{c.count}</b> employees · <b className="text-slate-900">{c.depts}</b> departments
                 </span>
               </div>

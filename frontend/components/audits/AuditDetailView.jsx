@@ -32,16 +32,16 @@ export default function AuditDetailView() {
     <div className="space-y-6">
       <Link href="/vehicles/audits" className="text-[14px] font-semibold text-primary hover:underline">Back to Vehicle Audit</Link>
       <PageHeader title={a.vehicle_no} subtitle={a.audit_id} />
-      <Card className="p-6">
-        <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Card className="p-5 sm:p-6">
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map(([k, v]) => <div key={k}><dt className="text-[13px] text-slate-600">{k}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-[15px] font-semibold text-slate-900">{v}</dd></div>)}
         </dl>
       </Card>
       {empty.length > 0 && <p className="rounded-xl bg-amber-50 px-4 py-3 text-[14px] text-amber-800">No photos added for: {empty.join(", ")}</p>}
       {AUDIT_PHOTOS.filter((f) => a.photos[f.key]).map((f) => (
-        <Card key={f.key} className="p-6">
+        <Card key={f.key} className="p-5 sm:p-6">
           <h2 className="font-display text-[17px] font-bold text-slate-900">{f.label}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {a.photos[f.key].map((id, i) => <VehiclePhoto key={id} id={id} label={`Photo ${i + 1}`} />)}
           </div>
         </Card>

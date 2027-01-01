@@ -95,11 +95,11 @@ export default function AuditSteps() {
 
   return (
     <form onSubmit={next} noValidate>
-      <ol className="flex items-center gap-2">
+      <ol className="flex items-center gap-1 min-[23.4rem]:gap-2">
         {STEPS.map(([name], i) => (
-          <li key={name} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-2", i > 0 && "flex-1")}>
+          <li key={name} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-1 min-[23.4rem]:gap-2", i > 0 && "flex-1")}>
             {i > 0 && <span className={cn("h-0.5 flex-1", i <= step ? "bg-primary" : "bg-slate-300")} />}
-            <span className={cn("flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold", i <= step ? "bg-primary text-white" : "bg-slate-300 text-slate-700")}>
+            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold", i <= step ? "bg-primary text-white" : "bg-slate-300 text-slate-700")}>
               {i < step ? <Check className="h-4 w-4" strokeWidth={3} /> : i + 1}
             </span>
             <span className={cn("text-[13px] font-semibold", i === step ? "text-slate-900" : "text-slate-600")}>{name}</span>

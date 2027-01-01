@@ -23,7 +23,7 @@ export default function PasswordModal({ staff, onClose, onDone }) {
   return (
     <Modal open onClose={onClose} title="Reset password" subtitle="Set a new login password.">
       <form onSubmit={submit} className="space-y-5">
-        <p className="text-[14px] text-slate-500">Set a new password for <b className="text-slate-900">{staff.name}</b> ({staff.email}).</p>
+        <p className="break-words text-[14px] text-slate-500">Set a new password for <b className="text-slate-900">{staff.name}</b> ({staff.email}).</p>
         <div>
           <Label htmlFor="r-pw">New password</Label>
           <div className="flex gap-2">

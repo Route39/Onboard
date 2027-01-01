@@ -89,7 +89,7 @@ export default function StaffView() {
 
       {shared && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-900">
-          <span>Share these login details now. The password is not shown again. <b>{shared.email}</b> / <span className="font-mono font-bold">{shared.password}</span></span>
+          <span className="min-w-0 break-words">Share these login details now. The password is not shown again. <b>{shared.email}</b> / <span className="font-mono font-bold">{shared.password}</span></span>
           <span className="flex gap-2">
             <button onClick={() => navigator.clipboard?.writeText(`${shared.email} / ${shared.password}`)} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[12px] font-semibold shadow-sm"><Copy className="h-3.5 w-3.5" />Copy</button>
             <button onClick={() => setShared(null)} className="rounded-lg px-3 py-1.5 text-[12px] font-semibold hover:bg-emerald-100">Dismiss</button>
@@ -121,7 +121,7 @@ export default function StaffView() {
                     <tr key={s.id} className={cn("transition hover:bg-slate-50/70", !s.active && "opacity-60")}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-[12px] font-bold text-primary">{initials(s.name)}</span>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[12px] font-bold text-primary">{initials(s.name)}</span>
                           <div className="min-w-0">
                             <div className="truncate font-semibold text-slate-900">{s.name}{me?.email === s.email && <span className="ml-2 text-[11px] font-semibold text-slate-400">(you)</span>}</div>
                             <div className="truncate text-[12px] text-slate-400">{s.email}</div>

@@ -22,9 +22,9 @@ export default function EmployeesDashboard() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="min-w-0 grow basis-60">
           <p className="text-[13px] font-semibold uppercase tracking-widest text-slate-400">{today}</p>
-          <h1 className="mt-1 font-display text-[30px] font-bold tracking-[-0.03em] text-slate-900">{greeting()} 👋</h1>
+          <h1 className="mt-1 font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] text-slate-900">{greeting()} 👋</h1>
           <p className="mt-1 text-[15px] text-slate-500">Here&apos;s how employee onboarding is going across Route39.</p>
         </div>
         <Button href="/employees/onboard"><UserPlus className="h-4 w-4" />Onboard employee</Button>
@@ -41,10 +41,10 @@ export default function EmployeesDashboard() {
       </div>
 
       {loading ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-2"><Skeleton className="h-72" /><Skeleton className="h-72" /></div>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2"><Skeleton className="h-72" /><Skeleton className="h-72" /></div>
       ) : (
         <>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <EmployeeCityBreakdown cities={s.cities} />
             <EmployeeList title="Needs attention" subtitle={`${s.bankPending.length} employee${s.bankPending.length === 1 ? "" : "s"} missing bank details`}
               employees={s.bankPending.slice(0, 6)} empty="🎉 Every employee has bank details" />

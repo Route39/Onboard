@@ -19,7 +19,7 @@ const NONE = { date_from: "", date_to: "", shift: "", city: "", q: "" };
 const field = "h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[14px] text-slate-900 outline-none focus:border-slate-400 focus:ring-4 focus:ring-primary/10";
 
 function Filter({ label, children }) {
-  return <label className="block text-[12px] font-semibold text-slate-600">{label}<span className="mt-1 block font-normal">{children}</span></label>;
+  return <label className="block min-w-0 text-[12px] font-semibold text-slate-600">{label}<span className="mt-1 block font-normal">{children}</span></label>;
 }
 
 function Thumb({ id, label }) {
@@ -89,27 +89,27 @@ export default function AuditsView() {
           : data.items.length === 0 ? (data.error ? null : <EmptyState icon={ClipboardCheck} title={filtered ? "No matching audits" : "No audits yet"} text={filtered ? "Try other filters." : "Audits submitted from the app will appear here."} />)
           : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[14px]">
+              <table className="w-full min-w-[760px] text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-slate-100 bg-slate-50/70 text-[12px] font-bold text-slate-600">
-                    <th className="px-6 py-3.5">Vehicle</th><th className="px-6 py-3.5">Date</th><th className="px-6 py-3.5">Shift</th><th className="px-6 py-3.5">Captain</th><th className="px-6 py-3.5">City</th><th className="px-6 py-3.5">Photos</th><th className="px-6 py-3.5">Submitted by</th>
+                    <th className="px-4 xl:px-6 py-3.5">Vehicle</th><th className="px-4 xl:px-6 py-3.5">Date</th><th className="px-4 xl:px-6 py-3.5">Shift</th><th className="px-4 xl:px-6 py-3.5">Captain</th><th className="px-4 xl:px-6 py-3.5">City</th><th className="px-4 xl:px-6 py-3.5">Photos</th><th className="px-4 xl:px-6 py-3.5">Submitted by</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {data.items.map((a) => (
                     <Fragment key={a.audit_id}>
                     <tr onClick={(e) => { if (!e.target.closest("a")) router.push(`/vehicles/audits/${a.audit_id}`); }} className="cursor-pointer hover:bg-red-50/30">
-                      <td className="px-6 py-4"><Link href={`/vehicles/audits/${a.audit_id}`} className="font-mono text-[15px] font-bold text-slate-900 hover:text-primary">{a.vehicle_no}</Link><div className="font-mono text-[12px] text-slate-500">{a.audit_id}</div></td>
-                      <td className="whitespace-nowrap px-6 py-4">{formatWhen(a.created_at)}</td>
-                      <td className="px-6 py-4">{a.shift}</td>
-                      <td className="px-6 py-4">{a.captain_name && <div>{a.captain_name}</div>}<div className="font-mono text-[13px]">{a.captain_no}</div></td>
-                      <td className="px-6 py-4">{CITY[a.city] || "-"}</td>
-                      <td className="px-6 py-4">{photoCount(a)}</td>
-                      <td className="px-6 py-4">{a.submitted_by}</td>
+                      <td className="px-4 xl:px-6 py-4"><Link href={`/vehicles/audits/${a.audit_id}`} className="font-mono text-[15px] font-bold text-slate-900 hover:text-primary">{a.vehicle_no}</Link><div className="font-mono text-[12px] text-slate-500">{a.audit_id}</div></td>
+                      <td className="whitespace-nowrap px-4 xl:px-6 py-4">{formatWhen(a.created_at)}</td>
+                      <td className="px-4 xl:px-6 py-4">{a.shift}</td>
+                      <td className="px-4 xl:px-6 py-4">{a.captain_name && <div>{a.captain_name}</div>}<div className="font-mono text-[13px]">{a.captain_no}</div></td>
+                      <td className="px-4 xl:px-6 py-4">{CITY[a.city] || "-"}</td>
+                      <td className="px-4 xl:px-6 py-4">{photoCount(a)}</td>
+                      <td className="px-4 xl:px-6 py-4">{a.submitted_by}</td>
                     </tr>
                     <tr>
-                      <td colSpan={7} className="px-6 py-4">
-                        <div className="flex flex-wrap gap-3">
+                      <td colSpan={7} className="px-4 xl:px-6 py-4">
+                        <div className="sticky left-4 flex max-w-[calc(100vw-80px)] flex-wrap gap-3 md:max-w-[calc(100vw-165px)] lg:max-w-[calc(100vw-180px)] min-[1200px]:static min-[1200px]:max-w-none">
                           {AUDIT_PHOTOS.flatMap((f) => (a.photos[f.key] || []).map((id, i, all) => <Thumb key={id} id={id} label={all.length > 1 ? `${f.label} ${i + 1}` : f.label} />))}
                         </div>
                       </td>

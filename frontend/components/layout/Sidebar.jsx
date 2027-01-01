@@ -7,7 +7,7 @@ import NavItem from "./NavItem";
 
 export default function Sidebar({ collapsed, onNavigate, onLogout }) {
   return (
-    <div className="flex h-full flex-col px-3 pb-3 pt-6">
+    <div className="flex h-full flex-col overflow-y-auto overflow-x-hidden px-3 pb-3 pt-6">
       <div className="px-2"><Logo compact={collapsed} subtitle="DRIVER ONBOARDING" /></div>
 
       <nav className="mt-8 space-y-1">

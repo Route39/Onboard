@@ -77,9 +77,9 @@ export default function EmployeeDetailView() {
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-5">
-        <span className={cn("rounded-[22px] p-1 ring-2", CITY_COLORS[e.city])}><DriverAvatar driver={e} size={76} /></span>
-        <div>
-          <h1 className="font-display text-[32px] font-bold leading-tight tracking-[-0.03em] text-slate-900">{e.name}</h1>
+        <span className={cn("shrink-0 rounded-[22px] p-1 ring-2", CITY_COLORS[e.city])}><DriverAvatar driver={e} size={76} /></span>
+        <div className="min-w-0 grow basis-40">
+          <h1 className="break-words font-display text-[24px] sm:text-[32px] font-bold leading-tight tracking-[-0.03em] text-slate-900">{e.name}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-red-50 px-3 py-1 font-mono text-[13px] font-bold tracking-wider text-primary ring-1 ring-red-100">{e.employee_id}</span>
             <span className={cn("rounded-full px-3 py-1 text-[12px] font-semibold ring-1 ring-inset", CITY_COLORS[e.city])}>{CITY[e.city]}</span>
@@ -89,11 +89,11 @@ export default function EmployeeDetailView() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-8 xl:grid-cols-[1fr_380px]">
+      <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
         <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
           <h2 className="px-3 pt-2 font-display text-[12px] font-bold uppercase tracking-widest text-slate-400">Details</h2>
-          <div className="mt-2 grid gap-1 sm:grid-cols-2">
+          <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
             <Info icon={Phone} label="Phone"><span className="font-mono">{e.phone}</span></Info>
             <Info icon={MapPin} label="City">{CITY[e.city]}</Info>
             <Info icon={Briefcase} label="Designation">{e.designation}</Info>
@@ -124,7 +124,7 @@ export default function EmployeeDetailView() {
 
         <section>
           <h2 className="mb-3 font-display text-[12px] font-bold uppercase tracking-widest text-slate-400">Documents</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {docs.map((d, i) => <DocumentTile key={d.id} label={d.label} fileId={d.id} onOpen={() => setPreview(i)} />)}
           </div>
         </section>
@@ -132,8 +132,8 @@ export default function EmployeeDetailView() {
 
         <aside className="xl:self-start">
           <h2 className="mb-3 font-display text-[12px] font-bold uppercase tracking-widest text-slate-400">ID card</h2>
-          <div className="flex justify-center rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5">
-            <div className="flex flex-col items-center gap-5">
+          <div className="flex overflow-x-auto max-[23.4rem]:justify-center rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white py-5 min-[26.5rem]:px-5 xl:px-4">
+            <div className="mx-auto max-[23.4rem]:-mx-[27.2px] max-[23.4rem]:origin-top max-[23.4rem]:scale-[.84] max-[23.4rem]:-mb-[176px] flex flex-col items-center gap-5">
               <EmployeeIdCard ref={cardRef} employee={e} />
               <EmployeeIdCardBack ref={backRef} employee={e} />
             </div>

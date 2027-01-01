@@ -18,8 +18,8 @@ function greeting() {
 
 function Count({ value, label, warn }) {
   return (
-    <div className="rounded-2xl bg-white p-3">
-      <p className={`font-display text-[28px] font-bold leading-tight ${warn ? "text-amber-700" : "text-slate-900"}`}>{value}</p>
+    <div className="min-w-0 rounded-2xl bg-white p-2.5 min-[23.4rem]:p-3">
+      <p className={`font-display text-[24px] min-[23.4rem]:text-[28px] font-bold leading-tight ${warn ? "text-amber-700" : "text-slate-900"}`}>{value}</p>
       <p className="text-[13px] text-slate-600">{label}</p>
     </div>
   );

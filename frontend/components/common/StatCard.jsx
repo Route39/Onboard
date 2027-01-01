@@ -9,15 +9,15 @@ const TONES = {
 export default function StatCard({ label, value, icon: Icon, tone = "slate", hint, progress }) {
   const t = TONES[tone];
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/60">
+    <div className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 min-[1200px]:p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/60">
       <div className={cn("pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl", t.glow)} />
-      <div className="relative flex items-start justify-between">
-        <div>
+      <div className="relative flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <div className="text-[12px] font-bold uppercase tracking-widest text-slate-400">{label}</div>
-          <div className={cn("mt-3 font-display text-[40px] font-bold leading-none tracking-[-0.04em]", t.text)}>{value}</div>
+          <div className={cn("mt-3 font-display text-[30px] min-[1200px]:text-[40px] font-bold leading-none tracking-[-0.04em]", t.text)}>{value}</div>
           {hint && <div className="mt-2 text-[13px] text-slate-500">{hint}</div>}
         </div>
-        {Icon && <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl shadow-lg shadow-slate-900/10", t.tile)}><Icon className="h-5 w-5" /></span>}
+        {Icon && <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-lg shadow-slate-900/10", t.tile)}><Icon className="h-5 w-5" /></span>}
       </div>
       {progress !== undefined && (
         <div className="relative mt-5">

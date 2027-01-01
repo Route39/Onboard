@@ -15,7 +15,7 @@ const RANGES = [["Any time", null, null], ["Today", 0, 0], ["Yesterday", 1, 1], 
 const day = (ago) => new Date(Date.now() - ago * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 
 function Choice({ on, onClick, children }) {
-  return <button type="button" aria-pressed={on} onClick={onClick} className={`h-11 rounded-xl border text-[14px] font-bold ${on ? "border-primary bg-red-50 text-primary" : "border-slate-200 bg-white text-slate-700"}`}>{children}</button>;
+  return <button type="button" aria-pressed={on} onClick={onClick} className={`h-11 min-w-0 rounded-xl border text-[13px] min-[23.4rem]:text-[14px] font-bold ${on ? "border-primary bg-red-50 text-primary" : "border-slate-200 bg-white text-slate-700"}`}>{children}</button>;
 }
 
 function Photo({ id, label, onOpen }) {

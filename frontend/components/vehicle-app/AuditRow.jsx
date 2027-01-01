@@ -26,7 +26,7 @@ export default function AuditRow({ audit, photo }) {
         {photo && <Thumb id={audit.photos[taken[0].key][0]} />}
         <span className="min-w-0 flex-1">
           <span className="block truncate font-display text-[18px] font-semibold text-slate-900">{audit.vehicle_no}</span>
-          <span className="mt-0.5 block text-[13px] text-slate-600">{audit.shift}, {photo ? "" : `${date(audit.created_at)}, `}{time(audit.created_at)}</span>
+          <span className="mt-0.5 block text-[13px] text-slate-600">{audit.shift} shift · {photo ? "" : `${date(audit.created_at)}, `}{time(audit.created_at)}</span>
         </span>
         <span className={cn("shrink-0 rounded-full px-3 py-1.5 text-[13px] font-bold", full ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-900")}>
           {taken.length} of {AUDIT_PHOTOS.length}

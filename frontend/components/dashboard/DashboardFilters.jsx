@@ -22,31 +22,31 @@ export default function DashboardFilters({ filter, onChange, count, noun = "driv
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="flex h-12 items-center gap-2 pr-2 text-[13px] font-bold uppercase tracking-widest text-slate-400">
+        <div className="flex w-full items-center gap-2 pr-2 sm:h-12 sm:w-auto text-[13px] font-bold uppercase tracking-widest text-slate-400">
           <SlidersHorizontal className="h-4 w-4" />Filters
         </div>
-        <div className="w-44">
+        <div className="w-full min-[26.5rem]:w-[calc(50%-6px)] sm:w-44">
           <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">Date</div>
           <Select value={filter.month ? "" : filter.period} onChange={(v) => set({ period: v, month: "" })}
             options={PERIODS} placeholder="Month selected" />
         </div>
         {filter.period === "custom" && !filter.month && (
           <>
-            <div className="w-44">
+            <div className="w-full min-[26.5rem]:w-[calc(50%-6px)] sm:w-44">
               <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">From</div>
               <Input type="date" value={filter.from} max={filter.to || undefined} onChange={(e) => set({ from: e.target.value })} />
             </div>
-            <div className="w-44">
+            <div className="w-full min-[26.5rem]:w-[calc(50%-6px)] sm:w-44">
               <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">To</div>
               <Input type="date" value={filter.to} min={filter.from || undefined} onChange={(e) => set({ to: e.target.value })} />
             </div>
           </>
         )}
-        <div className="w-48">
+        <div className="w-full min-[26.5rem]:w-[calc(50%-6px)] sm:w-48">
           <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">Month</div>
           <Select value={filter.month} onChange={(v) => set({ month: v, period: v ? "all" : filter.period })} options={MONTHS} placeholder="Any month" />
         </div>
-        <div className="w-48">
+        <div className="w-full min-[26.5rem]:w-[calc(50%-6px)] sm:w-48">
           <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">Location</div>
           <Select value={filter.city} onChange={(v) => set({ city: v })} options={CITIES} placeholder="All cities" />
         </div>

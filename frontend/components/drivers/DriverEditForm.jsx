@@ -89,7 +89,7 @@ export default function DriverEditForm() {
       <PageHeader title={`Edit driver · ${driver.driver_id}`} subtitle="Change any detail. Only the fields you change are saved." />
 
       <FormSection step="1" title="Personal details" subtitle="Basic information about the driver.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="name">Full name</Label>
             <Input id="name" value={form.name} onChange={onInput("name")} />
@@ -109,7 +109,7 @@ export default function DriverEditForm() {
       </FormSection>
 
       <FormSection step="2" title="KYC details" subtitle="PAN, Aadhaar and driving licence.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="pan">PAN number</Label>
             <Input id="pan" maxLength={10} value={form.pan} onChange={onInput("pan", (v) => v.toUpperCase())} className="font-mono uppercase tracking-wide" />
@@ -130,7 +130,7 @@ export default function DriverEditForm() {
       </FormSection>
 
       <FormSection step="3" title="Emergency contact" subtitle="Someone we can reach if the driver is unavailable.">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="emergency_name">Contact name</Label>
             <Input id="emergency_name" value={form.emergency_name} onChange={onInput("emergency_name")} />
@@ -150,7 +150,7 @@ export default function DriverEditForm() {
 
       <FormSection step="4" title="Vehicle" subtitle="Change or remove the assigned vehicle.">
         {vehicle ? (
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3">
             <span className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold text-slate-800"><Car className="h-4 w-4 text-slate-400" />{vehicle}</span>
             <button type="button" onClick={() => setVehicle("")}
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[13px] font-semibold text-slate-500 hover:bg-red-50 hover:text-primary">
@@ -166,7 +166,7 @@ export default function DriverEditForm() {
       </FormSection>
 
       <FormSection step="5" title="Documents" subtitle="Upload a new file only if you want to replace the current one.">
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {DOCS.map((d) => (
             <div key={d.key} className="space-y-2">
               {driver[d.fileKey] && <DocumentTile compact label={`Current ${d.label.toLowerCase()}`} fileId={driver[d.fileKey]} onOpen={() => {}} />}
