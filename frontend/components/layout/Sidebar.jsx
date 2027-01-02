@@ -1,6 +1,6 @@
 "use client";
 import { LogOut } from "lucide-react";
-import { NAV_MAIN, NAV_BOTTOM } from "@/constants/nav";
+import { NAV_GROUPS, NAV_BOTTOM } from "@/constants/nav";
 import { cn } from "@/lib/utils";
 import Logo from "./Logo";
 import NavItem from "./NavItem";
@@ -10,9 +10,13 @@ export default function Sidebar({ collapsed, onNavigate, onLogout }) {
     <div className="flex h-full flex-col overflow-y-auto overflow-x-hidden px-3 pb-3 pt-6">
       <div className="px-2"><Logo compact={collapsed} subtitle="DRIVER ONBOARDING" /></div>
 
-      <nav className="mt-8 space-y-1">
-        {!collapsed && <div className="mb-2 px-3 font-display text-[10.5px] font-bold uppercase tracking-widest text-slate-400">Workspace</div>}
-        {NAV_MAIN.map((i) => <NavItem key={i.to} item={i} collapsed={collapsed} onClick={onNavigate} />)}
+      <nav className={cn("mt-7", collapsed ? "space-y-3" : "space-y-6")}>
+        {NAV_GROUPS.map((g, n) => (
+          <div key={g.title} role="group" aria-label={g.title} className={cn("space-y-1", collapsed && n > 0 && "border-t border-slate-200 pt-3")}>
+            {collapsed ? null : <div className="mb-2 px-3 font-display text-[11.5px] font-bold uppercase tracking-widest text-slate-500">{g.title}</div>}
+            {g.items.map((i) => <NavItem key={i.to} item={i} collapsed={collapsed} onClick={onNavigate} />)}
+          </div>
+        ))}
       </nav>
 
       <div className="mt-auto space-y-3 pt-6">
