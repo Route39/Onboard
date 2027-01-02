@@ -136,7 +136,7 @@ export default function AuditSteps() {
 
       <div className="mt-5 space-y-5">
         {step === 0 && (
-          <>
+          <div className="grid gap-5 md:grid-cols-2 md:gap-x-8 md:gap-y-7">
             <div>
               <Label htmlFor="vehicle_no">Vehicle Number{star}</Label>
               <input id="vehicle_no" value={form.vehicle_no} maxLength={15} placeholder="TN39AB1234" autoCapitalize="characters" autoComplete="off" onChange={(e) => set("vehicle_no", code(e.target.value))}
@@ -170,15 +170,17 @@ export default function AuditSteps() {
               <Input id="kilometer" value={form.kilometer} inputMode="numeric" maxLength={7} placeholder="Odometer reading, like 12450" autoComplete="off" onChange={(e) => set("kilometer", e.target.value.replace(/[^0-9]/g, ""))} />
               <FieldError>{errors.kilometer}</FieldError>
             </div>
-          </>
+          </div>
         )}
 
         {step === 1 && (
           <>
             <p className="text-[14px] text-slate-700">{AUDIT_PHOTOS.length - empty.length} of {AUDIT_PHOTOS.length} photos added</p>
-            {AUDIT_PHOTOS.map((f, i) => (
-              <AuditPhotos key={f.key} number={i + 1} field={f} photos={photos[f.key] || []} onChange={(list) => set("photos", { ...photos, [f.key]: list })} />
-            ))}
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {AUDIT_PHOTOS.map((f, i) => (
+                <AuditPhotos key={f.key} number={i + 1} field={f} photos={photos[f.key] || []} onChange={(list) => set("photos", { ...photos, [f.key]: list })} />
+              ))}
+            </div>
           </>
         )}
 
@@ -208,7 +210,7 @@ export default function AuditSteps() {
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-300"><div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${(sent / all.length) * 100}%` }} /></div>
         </div>
       )}
-      <div className="mt-6 flex gap-3">
+      <div className="mt-6 flex gap-3 md:ml-auto md:mt-8 md:max-w-md">
         {step > 0 && <Button type="button" variant="secondary" disabled={saving} onClick={() => go(step - 1)} className="flex-1 justify-center">Back</Button>}
         <Button type="submit" disabled={saving || checking} className="flex-1 justify-center">{saving || checking ? "Please wait" : step < 2 ? "Next" : "Submit audit"}</Button>
       </div>
