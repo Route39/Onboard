@@ -1,5 +1,6 @@
-import AuditsView from "@/components/audits/AuditsView";
+import { redirect } from "next/navigation";
 
-export default function AuditsPage() {
-  return <AuditsView />;
+// Old address, kept so saved links still open
+export default function Page() {
+  redirect("/audit/daily-reports");
 }

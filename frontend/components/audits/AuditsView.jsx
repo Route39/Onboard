@@ -115,8 +115,8 @@ export default function AuditsView() {
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {data.items.map((a) => (
                     <Fragment key={a.audit_id}>
-                    <tr onClick={(e) => { if (!e.target.closest("a")) router.push(`/vehicles/audits/${a.audit_id}`); }} className="cursor-pointer hover:bg-red-50/30">
-                      <td className="px-4 xl:px-6 py-4"><Link href={`/vehicles/audits/${a.audit_id}`} className="font-mono text-[15px] font-bold text-slate-900 hover:text-primary">{a.vehicle_no}</Link><div className="font-mono text-[12px] text-slate-500">{a.audit_id}</div></td>
+                    <tr onClick={(e) => { if (!e.target.closest("a")) router.push(`/audit/daily-reports/${a.audit_id}`); }} className="cursor-pointer hover:bg-red-50/30">
+                      <td className="px-4 xl:px-6 py-4"><Link href={`/audit/daily-reports/${a.audit_id}`} className="font-mono text-[15px] font-bold text-slate-900 hover:text-primary">{a.vehicle_no}</Link><div className="font-mono text-[12px] text-slate-500">{a.audit_id}</div></td>
                       <td className="whitespace-nowrap px-4 xl:px-6 py-4">{formatWhen(a.created_at)}</td>
                       <td className="px-4 xl:px-6 py-4">{typeOf(a)}</td>
                       <td className="whitespace-nowrap px-4 xl:px-6 py-4">{formatKm(a.kilometer)}</td>

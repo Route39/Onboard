@@ -29,7 +29,7 @@ export default function AuditDetailView() {
 
   return (
     <div className="space-y-6">
-      <Link href="/vehicles/audits" className="text-[14px] font-semibold text-primary hover:underline">Back to Daily Reports</Link>
+      <Link href="/audit/daily-reports" className="text-[14px] font-semibold text-primary hover:underline">Back to Daily Reports</Link>
       <PageHeader title={a.vehicle_no} subtitle={a.audit_id} />
       <Card className="p-5 sm:p-6">
         <dl className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
